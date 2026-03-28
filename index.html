@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quickcare - Professional Hospital Management and Discovery Platform">
+    <meta name="theme-color" content="#0066cc">
+    <title>Quickcare - Hospital Management Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Auth Section -->
+        <div id="authSection" class="auth-section">
+            <div class="auth-container">
+                <!-- Left Side - Branding -->
+                <div class="auth-left">
+                    <div class="brand-box">
+                        <div class="logo">🏥</div>
+                        <h1>Quickcare</h1>
+                        <div class="features-list">
+                            <div class="feature-item">✓ Find Quality Healthcare</div>
+                            <div class="feature-item">✓ Real-time Hospital Data</div>
+                            <div class="feature-item">✓ Secure Admin Portal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Forms -->
+                <div class="auth-right">
+                    <!-- Login Form -->
+                    <div id="loginForm" class="auth-form active">
+                        <h2>Welcome Back</h2>
+                        <p class="form-subtitle">Sign in to your admin account</p>
+                        
+                        <div class="form-group">
+                            <label for="loginUsername">Username</label>
+                            <input type="text" id="loginUsername" placeholder="Enter your username" class="input-field">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" class="input-field">
+                        </div>
+                        
+                        <button onclick="login()" class="btn btn-primary btn-full">Sign In</button>
+                        
+                        <div class="form-divider">
+                            <span>New user?</span>
+                        </div>
+                        
+                        <button type="button" onclick="toggleForms(event)" class="btn btn-secondary btn-full">Create Account</button>
+                        
+                        <div id="authError" class="message message-error"></div>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="registerForm" class="auth-form">
+                        <h2>Create Account</h2>
+                        <p class="form-subtitle">Register as an admin</p>
+                        
+                        <div class="form-group">
+                            <label for="regUsername">Username</label>
+                            <input type="text" id="regUsername" placeholder="Choose a username" class="input-field">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regEmail">Email Address</label>
+                            <input type="email" id="regEmail" placeholder="your.email@example.com" class="input-field">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" placeholder="Create a strong password" class="input-field">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regConfirmPassword">Confirm Password</label>
+                            <input type="password" id="regConfirmPassword" placeholder="Confirm your password" class="input-field">
+                        </div>
+                        
+                        <button onclick="register()" class="btn btn-primary btn-full">Create Account</button>
+                        
+                        <div class="form-divider">
+                            <span>Already have an account?</span>
+                        </div>
+                        
+                        <button type="button" onclick="toggleForms(event)" class="btn btn-secondary btn-full">Sign In</button>
+                        
+                        <div id="authError" class="message message-error"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Section -->
+        <div id="appSection" class="app-section hidden">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo-small">🏥</div>
+                    <h2>Quickcare</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" onclick="showSection('search')">
+                        🔍 Search
+                    </button>
+                    <button class="nav-item" onclick="showSection('add')">
+                        ➕ Add Hospital
+                    </button>
+                    <button class="nav-item" onclick="showSection('results')">
+                        📋 Results
+                    </button>
+                    <button class="nav-item" onclick="showSection('all')">
+                        🏢 All Hospitals
+                    </button>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="user-card">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-details">
+                            <p class="user-name" id="sidebarUser">User</p>
+                            <button onclick="logout()" class="logout-btn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="header-bar">
+                    <h1>Quickcare</h1>
+                    <div class="header-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon">🏥</span>
+                            <span class="stat-value" id="totalHospitals">0</span>
+                            <span class="stat-label">Hospitals</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">👤</span>
+                            <span class="stat-label" id="headerWelcome">Welcome!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sections-container">
+                    <!-- Search Section -->
+                    <section id="searchSection" class="section active">
+                        <div class="section-header">
+                            <h2>🔍 Find Hospitals</h2>
+                            <p>Search for hospitals by location and specialization</p>
+                        </div>
+                        <div class="card">
+                            <div class="search-form">
+                                <div class="search-input-group">
+                                    <input type="text" id="searchLocation" placeholder="📍 Location (e.g., Dehradun)" class="input-field">
+                                    <input type="text" id="searchSpecialization" placeholder="🏥 Specialization (e.g., Cardiology)" class="input-field">
+                                    <button onclick="searchHospitals()" class="btn btn-primary">Search</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Add Hospital Section -->
+                    <section id="addSection" class="section">
+                        <div class="section-header">
+                            <h2>➕ Add New Hospital</h2>
+                            <p>Register a new hospital in the system</p>
+                        </div>
+                        <div class="card">
+                            <form class="hospital-form" onsubmit="event.preventDefault(); addHospital();">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="hospitalName">Hospital Name *</label>
+                                        <input type="text" id="hospitalName" placeholder="Full hospital name" class="input-field" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="hospitalLocation">Location *</label>
+                                        <input type="text" id="hospitalLocation" placeholder="City/District" class="input-field" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="hospitalSpec">Specialization *</label>
+                                        <input type="text" id="hospitalSpec" placeholder="e.g., Cardiology, General" class="input-field" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="hospitalBeds">Available Beds *</label>
+                                        <input type="number" id="hospitalBeds" placeholder="Number of beds" class="input-field" min="1" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="hospitalRating">Rating (0-5) *</label>
+                                        <input type="number" id="hospitalRating" placeholder="e.g., 4.5" class="input-field" min="0" max="5" step="0.1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="hospitalCost">Treatment Cost ($) *</label>
+                                        <input type="number" id="hospitalCost" placeholder="Cost in dollars" class="input-field" min="1" required>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary btn-large">Add Hospital</button>
+                            </form>
+                            <div id="addError" class="message message-error"></div>
+                        </div>
+                    </section>
+
+                    <!-- Results Section -->
+                    <section id="resultsSection" class="section">
+                        <div class="section-header">
+                            <h2>📋 Search Results</h2>
+                            <p>Results from your hospital search</p>
+                        </div>
+                        <div id="resultArea" class="results-container">
+                            <p class="placeholder">👀 No search results yet. Use the search feature above.</p>
+                        </div>
+                    </section>
+
+                    <!-- All Hospitals Section -->
+                    <section id="allSection" class="section">
+                        <div class="section-header">
+                            <h2>🏢 All Hospitals - Dehradun</h2>
+                            <p>Complete directory of all registered hospitals in Dehradun</p>
+                        </div>
+                        <div id="hospitalsList" class="hospitals-grid">
+                            <!-- Dehradun Hospitals -->
+                            <div class="hospital-card">
+                                <div class="hospital-card-header">
+                                    <h3>Max Hospital</h3>
+                                    <div class="hospital-location">📍 Dehradun</div>
+                                </div>
+                                <div class="hospital-card-body">
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Specialization:</span>
+                                        <span class="hospital-info-value">Multi-Specialty</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Available Beds:</span>
+                                        <span class="hospital-info-value hospital-beds">250</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Rating:</span>
+                                        <span class="hospital-info-value hospital-rating">★ 4.8/5</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Treatment Cost:</span>
+                                        <span class="hospital-info-value hospital-cost">$6000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hospital-card">
+                                <div class="hospital-card-header">
+                                    <h3>Himalayan Institute Hospital Trust (HIHT)</h3>
+                                    <div class="hospital-location">📍 Dehradun</div>
+                                </div>
+                                <div class="hospital-card-body">
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Specialization:</span>
+                                        <span class="hospital-info-value">General & Cardiology</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Available Beds:</span>
+                                        <span class="hospital-info-value hospital-beds">200</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Rating:</span>
+                                        <span class="hospital-info-value hospital-rating">★ 4.9/5</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Treatment Cost:</span>
+                                        <span class="hospital-info-value hospital-cost">$5500</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hospital-card">
+                                <div class="hospital-card-header">
+                                    <h3>Apollo Hospitals Dehradun</h3>
+                                    <div class="hospital-location">📍 Dehradun</div>
+                                </div>
+                                <div class="hospital-card-body">
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Specialization:</span>
+                                        <span class="hospital-info-value">Multi-Specialty</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Available Beds:</span>
+                                        <span class="hospital-info-value hospital-beds">180</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Rating:</span>
+                                        <span class="hospital-info-value hospital-rating">★ 4.7/5</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Treatment Cost:</span>
+                                        <span class="hospital-info-value hospital-cost">$7000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hospital-card">
+                                <div class="hospital-card-header">
+                                    <h3>Columbia Asia Hospital</h3>
+                                    <div class="hospital-location">📍 Dehradun</div>
+                                </div>
+                                <div class="hospital-card-body">
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Specialization:</span>
+                                        <span class="hospital-info-value">Orthopedics & Surgery</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Available Beds:</span>
+                                        <span class="hospital-info-value hospital-beds">120</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Rating:</span>
+                                        <span class="hospital-info-value hospital-rating">★ 4.6/5</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Treatment Cost:</span>
+                                        <span class="hospital-info-value hospital-cost">$6500</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hospital-card">
+                                <div class="hospital-card-header">
+                                    <h3>Rajendra Hospital</h3>
+                                    <div class="hospital-location">📍 Dehradun</div>
+                                </div>
+                                <div class="hospital-card-body">
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Specialization:</span>
+                                        <span class="hospital-info-value">General Medicine</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Available Beds:</span>
+                                        <span class="hospital-info-value hospital-beds">100</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Rating:</span>
+                                        <span class="hospital-info-value hospital-rating">★ 4.5/5</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Treatment Cost:</span>
+                                        <span class="hospital-info-value hospital-cost">$4500</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hospital-card">
+                                <div class="hospital-card-header">
+                                    <h3>Shona Hospital</h3>
+                                    <div class="hospital-location">📍 Dehradun</div>
+                                </div>
+                                <div class="hospital-card-body">
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Specialization:</span>
+                                        <span class="hospital-info-value">Pediatrics & Gynecology</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Available Beds:</span>
+                                        <span class="hospital-info-value hospital-beds">90</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Rating:</span>
+                                        <span class="hospital-info-value hospital-rating">★ 4.8/5</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Treatment Cost:</span>
+                                        <span class="hospital-info-value hospital-cost">$5000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hospital-card">
+                                <div class="hospital-card-header">
+                                    <h3>Batra Hospital Dehradun</h3>
+                                    <div class="hospital-location">📍 Dehradun</div>
+                                </div>
+                                <div class="hospital-card-body">
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Specialization:</span>
+                                        <span class="hospital-info-value">Neurology & Cardiology</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Available Beds:</span>
+                                        <span class="hospital-info-value hospital-beds">110</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Rating:</span>
+                                        <span class="hospital-info-value hospital-rating">★ 4.7/5</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Treatment Cost:</span>
+                                        <span class="hospital-info-value hospital-cost">$6800</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hospital-card">
+                                <div class="hospital-card-header">
+                                    <h3>Saptapadi Hospital</h3>
+                                    <div class="hospital-location">📍 Dehradun</div>
+                                </div>
+                                <div class="hospital-card-body">
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Specialization:</span>
+                                        <span class="hospital-info-value">General & Emergency</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Available Beds:</span>
+                                        <span class="hospital-info-value hospital-beds">150</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Rating:</span>
+                                        <span class="hospital-info-value hospital-rating">★ 4.6/5</span>
+                                    </div>
+                                    <div class="hospital-info-row">
+                                        <span class="hospital-info-label">Treatment Cost:</span>
+                                        <span class="hospital-info-value hospital-cost">$5200</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
